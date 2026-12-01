@@ -13,7 +13,7 @@ from hoops_ai.storage import DataStorage
 
 CAD_FORMATS = {".step", ".stp", ".iges", ".igs", ".sat", ".x_t", ".x_b", ".sldprt", ".catpart", ".prt", ".jt"}
 
-# The encoding the HOOPS Embeddings V3 model was trained with. Training and search must use the same one.
+# The encoding the HOOPS Embeddings SIGNAL v3 model was trained with. Training and search must use the same one.
 ENCODING = EmbeddingEncodingConfig().to_encode_specifications()
 
 
