@@ -93,8 +93,16 @@ PROFILE_BY_FAMILY: dict[str, FamilyProfile] = {
 }
 
 
+# The top folders of the three FabWave archives. The family is the folder just below them, at any depth.
+ARCHIVE_FOLDERS = ("CAD_1_15_Classes", "CAD16-24", "CAD25-45_TOTAL1000")
+
+
 def family_of(part_id: str) -> str:
     """Return the FabWave family folder of a part, for example 'Gears'."""
+    parts = pathlib.PurePath(part_id).parts
+    for index, part in enumerate(parts[:-2]):
+        if part in ARCHIVE_FOLDERS:
+            return parts[index + 1]
     path = pathlib.PurePath(part_id)
     return path.parent.parent.name if path.parent.name.upper() == "STEP" else path.parent.name
 
