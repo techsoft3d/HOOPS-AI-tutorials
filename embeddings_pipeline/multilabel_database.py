@@ -29,7 +29,7 @@ Use it like this::
 from __future__ import annotations
 
 import hashlib
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Iterable, Mapping, Sequence
 
 from hoops_ai.ml.context_layer import ContextProvider
@@ -154,7 +154,8 @@ class SyntheticCatalog:
         """Return the 2-3 categories shared across a neighbourhood, or None."""
         if not ids:
             return None
-        fingerprint = "|".join(sorted(str(pid) for pid in ids))
+        # Folder and file name only, so the result does not depend on where the dataset is stored.
+        fingerprint = "|".join(sorted(f"{PureWindowsPath(pid).parent.name}/{PureWindowsPath(pid).name}" for pid in ids))
         if _hash(fingerprint, "family") % 10 >= cls._CONSENSUS_QUERY_CEILING:
             return None
         count = 2 + (_hash(fingerprint, "family-count") % 2)
