@@ -9,6 +9,8 @@ from __future__ import annotations
 import collections
 import pathlib
 
+from scripts.fabwave_catalog import part_path
+
 
 def thumbnails_by_file(library, images_dir) -> dict[str, pathlib.Path]:
     """The thumbnail of every file of an index, keyed by the file path the index stores.
@@ -32,6 +34,5 @@ def thumbnails_by_name(library, images_dir) -> dict[str, pathlib.Path]:
     two files of the index is left out, because it cannot tell them apart.
     """
     by_file = thumbnails_by_file(library, images_dir)
-    count = collections.Counter(pathlib.PurePath(path).stem for path in by_file)
-    return {pathlib.PurePath(path).stem: thumbnail for path, thumbnail in by_file.items()
-            if count[pathlib.PurePath(path).stem] == 1}
+    count = collections.Counter(part_path(path).stem for path in by_file)
+    return {part_path(path).stem: thumbnail for path, thumbnail in by_file.items() if count[part_path(path).stem] == 1}

@@ -97,13 +97,21 @@ PROFILE_BY_FAMILY: dict[str, FamilyProfile] = {
 ARCHIVE_FOLDERS = ("CAD_1_15_Classes", "CAD16-24", "CAD25-45_TOTAL1000")
 
 
+def part_path(part_id: str) -> pathlib.PureWindowsPath:
+    """Return the file path a part id holds, split the same way on every system.
+
+    The index keeps the paths of the machine that built it. A Windows path accepts both separators,
+    so ids written on Windows or on Linux both split into their folders.
+    """
+    return pathlib.PureWindowsPath(part_id)
+
+
 def family_of(part_id: str) -> str:
     """Return the FabWave family folder of a part, for example 'Gears'."""
-    parts = pathlib.PurePath(part_id).parts
-    for index, part in enumerate(parts[:-2]):
+    path = part_path(part_id)
+    for index, part in enumerate(path.parts[:-2]):
         if part in ARCHIVE_FOLDERS:
-            return parts[index + 1]
-    path = pathlib.PurePath(part_id)
+            return path.parts[index + 1]
     return path.parent.parent.name if path.parent.name.upper() == "STEP" else path.parent.name
 
 
@@ -114,12 +122,12 @@ def display_family(part_id: str) -> str:
 
 def short_id(part_id: str) -> str:
     """Return a short label for a part, for example 'Gears/0a1b2c3d'."""
-    return f"{display_family(part_id)}/{pathlib.PurePath(part_id).stem[:8]}"
+    return f"{display_family(part_id)}/{part_path(part_id).stem[:8]}"
 
 
 def _fraction(part_id: str, salt: str) -> float:
     """Stable number in [0, 1) for a part, so each part always gets the same values."""
-    digest = hashlib.sha1(f"{pathlib.PurePath(part_id).stem}:{salt}".encode()).hexdigest()
+    digest = hashlib.sha1(f"{part_path(part_id).stem}:{salt}".encode()).hexdigest()
     return int(digest[:8], 16) / 0x100000000
 
 
