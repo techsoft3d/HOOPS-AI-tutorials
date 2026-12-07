@@ -57,7 +57,7 @@ HOOPS-AI-tutorials/
 ├── notebooks/           the notebooks, and their helper modules in notebooks/scripts/
 └── packages/            the tutorial data you downloaded
     ├── cadfiles/            CAD files in many formats, and the FabWave parts you downloaded in cadfiles/fabwave
-    ├── flows/               a ready-made dataset of 4,546 FabWave parts
+    ├── flows/               a ready-made dataset of 4,549 FabWave parts
     ├── trained_ml_models/   HOOPS Embeddings SIGNAL v1, v2 and v3, the part classification and machining feature models
     └── vectorstores/        a ready-made search index of the FabWave parts, with thumbnails
 ```
@@ -68,7 +68,7 @@ The data includes everything the notebooks need, so no notebook has to wait for 
 
 - the search index of the FabWave parts (`vectorstores/fabwave_signal_v3`), used by `00`, `04`, `05`, `06`, `07`, `08` and `11`.
   `05` rebuilds it when you set `REBUILD_INDEX = True`, for example to index your own parts.
-- the encoded FabWave dataset (`flows/ETL_Fabwave_training_b2`), used by `00` and `04`.
+- the encoded FabWave dataset (`flows/fabwave_flow_1_2_labels`), used by `00` and `04`.
 
 The FabWave parts come from the FabWave CAD repository, released under the Creative Commons Attribution 4.0
 license ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Please cite:
