@@ -1,8 +1,8 @@
 """Synthetic multi-label catalog for the TMCAD multi-labeling demo.
 
-This module is the multi-label sibling of ``database.py``. Instead of predicting
-a single field (``Material`` / ``Process`` / ``Cost``), it attaches a *set* of
-functional categories to each mechanical part — a multi-label problem. A part
+Instead of predicting a single field (``Material`` / ``Process`` / ``Cost``),
+it attaches a *set* of functional categories to each mechanical part — a
+multi-label problem. A part
 can belong to several groups at once (e.g. a flanged bushing is ``Rotational``,
 ``Sealing`` and ``Mounting`` all at the same time), exactly like the furniture
 example where one product is ``Accessories`` + ``Casegoods`` + ``Storage``.
@@ -29,7 +29,7 @@ Use it like this::
 from __future__ import annotations
 
 import hashlib
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Iterable, Mapping, Sequence
 
 from hoops_ai.ml.context_layer import ContextProvider
@@ -154,7 +154,8 @@ class SyntheticCatalog:
         """Return the 2-3 categories shared across a neighbourhood, or None."""
         if not ids:
             return None
-        fingerprint = "|".join(sorted(str(pid) for pid in ids))
+        # Folder and file name only, so the result does not depend on where the dataset is stored.
+        fingerprint = "|".join(sorted(f"{PureWindowsPath(pid).parent.name}/{PureWindowsPath(pid).name}" for pid in ids))
         if _hash(fingerprint, "family") % 10 >= cls._CONSENSUS_QUERY_CEILING:
             return None
         count = 2 + (_hash(fingerprint, "family-count") % 2)

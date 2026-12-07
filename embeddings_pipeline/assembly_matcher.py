@@ -44,32 +44,20 @@ class AssemblyMatcher:
     Parameters
     ----------
     searcher : CADSearch
-        The loaded index. Powers the fast Stage-1 candidate shortlist and, via its
-        shape model, embeds out-of-corpus query files at search time. When
-        ``embedding_batch`` is omitted, the corpus vectors are pulled from it too.
-    embedding_batch : EmbeddingBatch, optional
+        The loaded index. Powers the fast Stage-1 candidate shortlist.
+    embedding_batch : EmbeddingBatch
         The corpus (vectors + ids), as returned by ``CADSearch.load_shape_index``.
         Held in memory and used to (a) cluster parts for the IDF rarity weights and
-        (b) reconstruct candidate part vectors during Stage-2 scoring. Defaults to
-        ``searcher._get_shape_embedding_batch()`` when not provided.
+        (b) reconstruct candidate part vectors during Stage-2 scoring.
+    embedder : HOOPSEmbeddings, optional
+        The model the index was built with. Embeds query files that are not in the corpus.
     min_bodies_for_assembly : int
         An id with at least this many rows is treated as an assembly.
-
-    Notes
-    -----
-    The shape model and corpus are currently read from private CADSearch attributes
-    (``_shape_model``, ``_get_shape_embedding_batch``) as a temporary workaround;
-    public accessors are planned for a future release.
     """
 
-    def __init__(self, searcher, embedding_batch=None, min_bodies_for_assembly: int = 2):
+    def __init__(self, searcher, embedding_batch, embedder=None, min_bodies_for_assembly: int = 2):
         self.searcher = searcher
-        # Workaround: reuse the searcher's shape model and stored corpus instead of
-        # taking them as separate arguments. Swap to public accessors once CADSearch
-        # exposes them.
-        self.embedder = getattr(searcher, "_shape_model", None)
-        if embedding_batch is None:
-            embedding_batch = searcher._get_shape_embedding_batch()
+        self.embedder = embedder
 
         ids = list(embedding_batch.ids)
         self._model_id = embedding_batch.model
@@ -273,8 +261,8 @@ class AssemblyMatcher:
         else:
             if self.embedder is None:
                 raise ValueError(
-                    f"Query '{query_path}' is not in the corpus and no shape model is "
-                    "available from the searcher to embed it."
+                    f"Query '{query_path}' is not in the corpus. Pass embedder= to "
+                    "AssemblyMatcher to embed it."
                 )
             query_bodies = self.embedder.embed_shape(query_path)
         Q = _l2norm(np.stack([b.values for b in query_bodies]))   # (M, dim)
