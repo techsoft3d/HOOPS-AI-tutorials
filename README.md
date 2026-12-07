@@ -41,7 +41,7 @@ of parts or epochs. Change them there to try your own files. The notebooks write
 3. **Set your license.** The notebooks read it from the `HOOPS_AI_LICENSE` environment variable. You can also put
    `HOOPS_AI_LICENSE=<your key>` in a `.env` file in the `notebooks` folder or in this folder. See
    [Set your license](https://docs.techsoft3d.com/hoops/ai/getting_started/license.html).
-4. **Download the tutorial data** (about 1.2 GB): https://transfer.techsoft3d.com/link/oTi2ABZ0h3XG7sH8zTI27y
+4. **Download the tutorial data** (about 600 MB): https://transfer.techsoft3d.com/link/JuFvFgTOvlGEaERjXZ6xTd
    (ask your Tech Soft 3D representative for the download password). Unzip it so that the `packages` folder sits next to the `notebooks` folder.
 5. **Download the FabWave parts.** `00`, `05` and `09` read the FabWave CAD files, which are not in the tutorial
    data. Download the three archives from https://www.dimelab.org/fabwave-dataset-downloads and unzip them into
